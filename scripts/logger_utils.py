@@ -44,10 +44,10 @@ def setup_logger(log_file_path, level=logging.INFO):
     """
     fmt = "%(asctime)s | %(levelname)s | %(message)s"
 
-    # When launched by run_pipeline.py the runner already captures this process's stdout/stderr
-    # into the per-step and master logs. Opening the same file here would truncate/overwrite it,
-    # so in that mode we only route `logging` to stdout and leave file handling to the runner.
-    if os.environ.get("MLGNN_LOG_MANAGED") == "1":
+    # A pipeline runner that already captures this process's stdout/stderr into its own logs sets
+    # PAPER_LOG_MANAGED=1. Opening the same file here would truncate/overwrite it, so in that mode we only
+    # route `logging` to stdout and leave file handling to the runner.
+    if os.environ.get("PAPER_LOG_MANAGED") == "1":
         logging.basicConfig(level=level, format=fmt, stream=sys.stdout, force=True)
         return
 
