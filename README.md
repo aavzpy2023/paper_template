@@ -239,6 +239,7 @@ Add the project's own tests under `tests/`; `tests/papertools/` mirrors `scripts
 
 ```text
 build.sh                builds every root document. The only way they are built.
+.latexmkrc              build/ as output dir, PDF copied to the root, Springer search paths. Read by every latexmk call.
 paper_idea.md           what the paper argues and why: claims, target, decisions. Updated as you work.
 paper.tex               the document you write and review in.
 sections/               the manuscript, by hand. No journal is named here.
