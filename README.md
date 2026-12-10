@@ -28,6 +28,7 @@ when each fact lives in exactly one place:
 
 | What | Lives once in | Written by |
 |---|---|---|
+| 💡 The argument: question, contribution, claims, target, decisions | `paper_idea.md` | you, with your writing agent |
 | ✍️ The text | `sections/` | you |
 | 🔢 Every number, table and figure | `latex/`, `figures/` | a script in `scripts/` |
 | 👥 Title, authors, e-mails, ORCIDs, CRediT roles | `sections/manuscript_metadata.tex` | you, once |
@@ -98,6 +99,9 @@ name that would not compile.
 
 Edit in this order:
 
+0. **`paper_idea.md`**: the question, the contribution in one sentence, the claims and the evidence behind each,
+   the target venue. Keep it current as the work goes: it records what the paper argues and why each decision was
+   taken, so the next session (yours or an agent's) starts from there instead of from the chat history.
 1. **`sections/manuscript_metadata.tex`**: title, authors, e-mails, ORCIDs, CRediT roles, affiliation. This is the
    only file in the project that holds any of them. A test fails if another file repeats a family name, an e-mail or
    an ORCID.
@@ -210,8 +214,9 @@ Add the project's own tests under `tests/`; `tests/papertools/` mirrors `scripts
 
 <br>
 
-```
+```text
 build.sh                builds every root document. The only way they are built.
+paper_idea.md           what the paper argues and why: claims, target, decisions. Updated as you work.
 paper.tex               the document you write and review in.
 sections/               the manuscript, by hand. No journal is named here.
 latex/                  macros and tables, written by scripts. Never edited.
@@ -237,7 +242,8 @@ output elsewhere so it cannot overwrite the first.
 **[q1-paper-writing](https://github.com/aavzpy2023/q1-paper-writing)**: a free agent skill (Claude Code, Codex,
 Cursor and others) that writes and polishes each section of the paper at Q1 standard. It follows this template's
 rule: it cites the generated macro instead of typing a value, and `lint_prose.py --numbers` flags any decimal or
-percentage typed by hand.
+percentage typed by hand. It also reads `paper_idea.md` before writing and keeps it current with each decision you
+settle.
 
 The template makes sure the numbers are right. The skill makes sure the prose around them is.
 
