@@ -269,7 +269,14 @@ rule: it cites the generated macro instead of typing a value, and `lint_prose.py
 percentage typed by hand. It also reads `paper_idea.md` before writing and keeps it current with each decision you
 settle.
 
-The template makes sure the numbers are right. The skill makes sure the prose around them is.
+**[ClaudeBrain](https://github.com/aavzpy2023/ClaudeBrain)**: archives every Claude Code session word for word, on
+every computer, and makes it searchable. `paper_idea.md` records what the paper decided; ClaudeBrain keeps how and
+why. When a reviewer asks why a sample was excluded or a threshold chosen, `claude-brain blame scripts/07_step.py`
+lists the sessions that changed that step and the request behind each change, and asking for a report on the
+project gives you the history to answer from.
+
+The template makes sure the numbers are right. The skill makes sure the prose around them is. ClaudeBrain remembers
+why they are what they are.
 
 ## License
 
