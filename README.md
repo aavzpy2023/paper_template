@@ -34,7 +34,7 @@ A number that is typed into the text stops being true the moment the analysis is
 So: a script computes it, writes it as a LaTeX macro, and the text names the macro.
 
 ```python
-from qsartools.latex import format_macros
+from papertools.latex import format_macros
 write(os.path.join(LATEX_DIR, "07_variables.tex"),
       format_macros({"MorganRTwoMean": f"{score:.3f}"}, header="Written by scripts/07_....py"))
 ```
@@ -47,7 +47,7 @@ Morgan fingerprints reached $R^2 = \MorganRTwoMean$.
 root document and **fails** if the text names a macro or a figure that no script produced. Run it before every
 submission; it is the step that catches a stale number.
 
-Macro names hold letters only, so `R2` is spelled `RTwo`. `qsartools.latex.newcommand` raises rather than writing a
+Macro names hold letters only, so `R2` is spelled `RTwo`. `papertools.latex.newcommand` raises rather than writing a
 name that would not compile.
 
 ## Building
@@ -123,7 +123,7 @@ They check the structure, not the science:
 - the metadata holds no class-specific command, every layout defines both author renderers, exactly one author
   corresponds, and the contributions are rendered from the same list rather than written out again.
 
-Add the project's own tests under `tests/`; `tests/qsartools/` mirrors `scripts/qsartools/`.
+Add the project's own tests under `tests/`; `tests/papertools/` mirrors `scripts/papertools/`.
 
 ## Layout of the repository
 
@@ -133,7 +133,7 @@ paper.tex               the document you write and review in.
 sections/               the manuscript, by hand. No journal is named here.
 latex/                  macros and tables, written by scripts. Never edited.
 figures/                figures, written by scripts.
-scripts/                one numbered script per step; qsartools/ holds the reusable pieces.
+scripts/                one numbered script per step; papertools/ holds the reusable pieces.
 data/                   inputs, never written by a script.
 results/                CSVs a later step reads.
 logs/                   one log per step, written by the scripts. Nothing is run from here.

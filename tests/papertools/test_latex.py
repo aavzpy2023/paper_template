@@ -1,6 +1,6 @@
 import pytest
 
-from qsartools.latex import RAGGED_X, format_macros, newcommand, tabular_close, tabular_open
+from papertools.latex import RAGGED_X, format_macros, newcommand, tabular_close, tabular_open
 
 
 def test_newcommand_format():

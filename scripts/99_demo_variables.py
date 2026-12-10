@@ -6,7 +6,7 @@ names the macro; scripts/11_check_manuscript.py then fails the build if the text
 That is the whole contract, and this file is its smallest possible instance. Copy it for a real step, number the
 copy for its place in the pipeline, and delete this one once the pipeline has a step of its own.
 
-A LaTeX macro name holds letters only, which is why a result called "R2" is spelled RTwo; qsartools.latex raises
+A LaTeX macro name holds letters only, which is why a result called "R2" is spelled RTwo; papertools.latex raises
 rather than writing a name that would not compile.
 
 Run: python scripts/99_demo_variables.py
@@ -17,7 +17,7 @@ import sys
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from paths_config import LATEX_DIR, LOGS_DIR
 from logger_utils import setup_logger, explain
-from qsartools.latex import CENTERED_X, format_macros, tabular_close, tabular_open
+from papertools.latex import CENTERED_X, format_macros, tabular_close, tabular_open
 
 
 def main():
