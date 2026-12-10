@@ -174,6 +174,29 @@ through `latexmk` so that `.latexmkrc` applies. Calling `pdflatex` directly litt
 bibliography passes. In VS Code, `Ctrl+Shift+B` runs `./build.sh`.
 
 <details>
+<summary><b>🖊️ Other editors (TeXstudio, TeXmaker, Emacs, Vim…) and Windows</b></summary>
+
+<br>
+
+Nothing here depends on VS Code: what matters is that the build goes through `latexmk`, started from the
+repository root, because that is what reads `.latexmkrc`. An editor that calls `pdflatex` and `bibtex` itself still
+builds `paper.tex`, but it scatters auxiliary files over the root and cannot find the vendored Springer class.
+
+- **TeXstudio:** *Options → Configure TeXstudio → Build*, set the *Default Compiler* to **Latexmk** and leave
+  automatic compilation off. The PDF is copied to the root, where the internal viewer finds it. SyncTeX data stays
+  in `build/`; if forward or inverse search does not work, add `build` to the PDF search paths under
+  *Build → Additional Search Paths*.
+- **Any other editor:** point its build command at `latexmk -pdf <doc>.tex`, or simply run `bash ./build.sh` from a
+  terminal, which also reports the `errors=` and `undefined=` counts.
+- Never let an editor build on save while `./build.sh` runs: see the warning below.
+
+**Windows:** `.latexmkrc` uses latexmk's own path separator and copies the PDF in Perl, so a bare `latexmk` works
+with TeX Live or MiKTeX. `build.sh` needs bash (Git Bash or WSL); without it, run `latexmk -pdf <doc>.tex` for each
+document.
+
+</details>
+
+<details>
 <summary><b>⚠️ Why autobuild is off, and what a stale <code>undefined=</code> count means</b></summary>
 
 <br>
